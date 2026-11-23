@@ -1,0 +1,15 @@
+// Bootstrap підключаємо не цілком, а лише потрібні частини.
+// Обов'язкова основа: функції, змінні, мапи, міксини
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+
+// Базові стилі сторінки (шрифт, відступи)
+@import "bootstrap/scss/reboot";
+
+// Компоненти: поля форми та кнопки
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";

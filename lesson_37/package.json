@@ -1,0 +1,51 @@
+{
+  "name": "lesson_37",
+  "version": "1.0.0",
+  "description": "CRUD користувачів (mockapi) на webpack + TypeScript",
+  "private": true,
+  "//": [
+    "Пакети, додані для TypeScript (devDependencies):",
+    "typescript — компілятор: перевіряє типи і перетворює TS на JS",
+    "ts-loader — з'єднує webpack з typescript: передає йому .ts-файли і повертає JS та помилки типів",
+    "@typescript-eslint/parser — дає ESLint змогу читати TS-синтаксис",
+    "@typescript-eslint/eslint-plugin — правила ESLint для TS"
+  ],
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development webpack --mode development",
+    "build": "cross-env NODE_ENV=production webpack --mode production",
+    "watch": "cross-env NODE_ENV=development webpack --mode development --watch",
+    "start": "cross-env NODE_ENV=development webpack serve --mode development --open",
+    "analyze": "cross-env NODE_ENV=production ANALYZE=true webpack --mode production"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@babel/preset-env": "^7.29.14",
+    "@typescript-eslint/eslint-plugin": "^8.73.0",
+    "@typescript-eslint/parser": "^8.73.0",
+    "babel-loader": "^10.1.1",
+    "clean-webpack-plugin": "^4.0.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "cross-env": "^10.1.0",
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "eslint": "^8.57.1",
+    "eslint-webpack-plugin": "^4.2.0",
+    "html-webpack-plugin": "^5.6.8",
+    "mini-css-extract-plugin": "^2.10.2",
+    "sass": "^1.108.2",
+    "sass-loader": "^16.0.8",
+    "terser-webpack-plugin": "^5.6.1",
+    "ts-loader": "^9.6.2",
+    "typescript": "~6.0.3",
+    "webpack": "^5.112.2",
+    "webpack-bundle-analyzer": "^5.4.3",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^5.2.7"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  }
+}

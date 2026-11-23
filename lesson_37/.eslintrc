@@ -1,0 +1,53 @@
+// Налаштування ESLint — інструмента, який перевіряє код на помилки та погані практики.
+// Під час збірки його запускає EslintWebpackPlugin (див. webpack.config.js),
+// а попередження й помилки з'являються в терміналі.
+{
+  // Парсер, який розуміє синтаксис TypeScript (типи, інтерфейси, enum тощо)
+  "parser": "@typescript-eslint/parser",
+
+  // Як читати код
+  "parserOptions": {
+    // Підтримка сучасного синтаксису JS (зокрема динамічного import())
+    "ecmaVersion": 2023,
+    // Файли — ES-модулі, тобто в них є import / export
+    "sourceType": "module"
+  },
+
+  // Правила для TypeScript
+  "plugins": ["@typescript-eslint"],
+
+  // Власні правила: "off" — вимкнено, "warn" — попередження, "error" — помилка
+  "rules": {
+    // Змінна оголошена, але ніде не використовується (версія правила, що розуміє типи)
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "warn",
+    // У коді залишився console.log
+    "no-console": ["warn", { "allow": ["error"] }],
+    // namespace — тема заняття; у реальних проектах замість нього використовують ES-модулі
+    "@typescript-eslint/no-namespace": "off"
+  },
+
+  // Пісочниця: результат прикладів виводимо в консоль, тож console.log тут дозволено
+  "overrides": [
+    {
+      "files": ["src/test.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+
+  // Середовище: які глобальні змінні вже існують і не вважаються помилкою
+  "env": {
+    // Сучасний JS: Promise, Map, Set тощо
+    "es6": true,
+    // Браузер: window, document, fetch тощо
+    "browser": true
+  },
+
+  // Готові набори рекомендованих правил від ESLint і typescript-eslint
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ]
+}

@@ -1,0 +1,46 @@
+@use "variables" as *;
+
+@mixin card {
+  padding: $gap;
+  border: $border;
+  border-radius: $radius;
+}
+
+body {
+  padding: $gap * 2;
+}
+
+.user__form {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+  width: fit-content;
+  margin-bottom: $gap;
+}
+
+.list {
+  @include card;
+  margin-top: $gap;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $gap * 0.5;
+    padding: $gap * 0.5 0;
+
+    & + & {
+      border-top: $border;
+    }
+  }
+}
+
+.item__email {
+  color: $accent;
+}
+
+.error {
+  color: $accent;
+  text-decoration: underline;
+}
