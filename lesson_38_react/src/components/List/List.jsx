@@ -1,16 +1,8 @@
 import React from "react";
 import ListItem from "./ListItem";
 
-export default function List({ list = [] }) {
+export default function List({ list = [], handleLogName, handleRemoveItem }) {
   if (!list.length) return null;
-
-  const handleGetInfo = (item, index) => {
-    console.log(index, item);
-  };
-
-  const handleGetName = (item) => {
-    console.log(item);
-  };
 
   return (
     <ul>
@@ -18,8 +10,9 @@ export default function List({ list = [] }) {
         <ListItem
           key={index}
           item={item}
-          handleGetInfo={() => handleGetInfo(item, index)}
-          handleGetName={() => handleGetName(item)}
+          index={index}
+          handleLogName={handleLogName}
+          handleRemoveItem={handleRemoveItem}
         />
       ))}
     </ul>

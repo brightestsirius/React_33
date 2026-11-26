@@ -1,11 +1,16 @@
 import React from "react";
 import Button from "../Button/Button";
 
-export default function ListItem({ item, handleGetInfo, handleGetName }) {
+export default function ListItem({
+  item,
+  index,
+  handleLogName,
+  handleRemoveItem,
+}) {
   return (
     <li>
-      {item} <Button text={`Get info`} onClick={handleGetInfo} />{" "}
-      <Button text={`Get name`} onClick={handleGetName} />
+      {item} <Button text={`Log name`} onClick={() => handleLogName(item)} />{" "}
+      <Button text={`Remove`} onClick={() => handleRemoveItem(index)} />
     </li>
   );
 }
