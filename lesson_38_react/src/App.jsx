@@ -1,7 +1,12 @@
-import React from 'react'
+import React from "react";
+import List from "./components/List/List";
 
 export default function App() {
+  const animals = [`cat`, `dog`, `lion`, `tiger`];
+
   return (
-    <div>App</div>
-  )
+    <>
+      <List list={animals} />
+    </>
+  );
 }
