@@ -1,35 +1,37 @@
-import React from "react";
+import { useState } from "react";
 import List from "./components/List/List";
-import UserList from "./components/UserList/UserList";
+
+// smart, dumb
+// hook
 
 export default function App() {
-  const animals = [`cat`, `dog`, `lion`, `tiger`];
-  const users = [`Taras`, `Hanna`, `Olena`, `Viktor`];
+  const [animals, setAnimals] = useState([`cat`, `dog`, `lion`, `tiger`]);
+  const [count, setCount] = useState(animals.length);
 
-  const usersColors = [
-    {
-      id: 1,
-      name: `Taras`,
-      color: `red`,
-    },
-    {
-      id: 2,
-      name: `Hanna`,
-      color: `orange`,
-    },
-    {
-      id: 3,
-      name: `Oleh`,
-      color: `blue`,
-    },
-  ];
+  const handleChange = (item, index) => {
+    const newValue = prompt(`Enter new value`, item);
+
+    setAnimals(
+      animals.map((item, id) => {
+        return id === index ? newValue : item;
+      }),
+    );
+  };
+
+  const handleDelete = (item) => {
+    console.log(`delete ${item}`);
+  };
 
   return (
     <>
-      <List list={animals} color={`crimson`} />
-      <List list={users} color={`green`} />
-
-      <UserList list={usersColors} />
+      <p>Count of animals: {count}</p>
+      <List
+        list={animals}
+        color={`crimson`}
+        sale={true}
+        handleChange={handleChange}
+        handleDelete={handleDelete}
+      />
     </>
   );
 }

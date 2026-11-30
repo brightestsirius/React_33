@@ -1,14 +1,31 @@
 import React from "react";
 import "./style.sass";
+import ListItem from "./ListItem";
 
-export default function List({ list, color }) {
-  return (
-    <ul className="list" style={{ color }}>
+export default function List({
+  list = [],
+  color,
+  sale = false,
+  handleChange,
+  handleDelete,
+}) {
+  // if (!Array.isArray(list) || !list.length) return null;
+  // if (!list.length) return null;
+
+  return list.length ? (
+    <ul
+      className={`list list--underline ${sale && `list__sale`}`}
+      style={{ color }}
+    >
       {list.map((item, index) => (
-        <li key={index}>
-          {item} <button>Read</button>
-        </li>
+        <ListItem
+          key={index}
+          item={item}
+          index={index}
+          handleChange={handleChange}
+          handleDelete={handleDelete}
+        />
       ))}
     </ul>
-  );
+  ) : null;
 }
