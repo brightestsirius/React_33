@@ -1,63 +1,40 @@
 import { useState, useEffect } from "react";
-import ListItem from "./ListItem";
+import { animals } from "../../mocked/list";
+import UniqueList from "./UniqueList";
 
-export default function List({ list: listProps = [] }) {
-  const [list, setList] = useState(listProps);
-  const [color, setColor] = useState(`#000`);
+export default function List() {
+  const [list, setList] = useState(animals);
+  const [color, setColor] = useState();
 
-  console.log(`🔄 List rerender`);
+  console.log(`🔄 List render`);
 
-  useEffect(() => {
-    console.log(`🟢 List mounted`);
-
-    return () => {
-      console.log(`🔴 List unmounted`);
-    };
-  }, []);
-
-  useEffect(() => {
-    console.log(`🟡 List updated list`, list);
-
-    return () => {
-        console.log(`🟡🔴 Prev list`, list);
-    }
-  }, [list]);
-
-  useEffect(() => {
-    console.log(`🟡 List updated color`, color);
-
-    return () => {
-        console.log(`🟡🔴 Prev color`, color);
-    }
-  }, [color]);
-
-  const handleRemoveItem = (id) => {
-    setList((prevState) =>
-      prevState.filter((item) => {
-        return item.id !== id;
-      }),
-    );
+  const handleRemoveLastItem = () => {
+    setList((prevState) => prevState.slice(0, -1));
   };
 
-  return list.length ? (
+  useEffect(()=>{
+    console.log(`🟢 List mounted`);
+  }, []);
+
+  return (
     <>
-      <label>
-        Set color:{" "}
-        <input
-          type="color"
-          defaultValue={color}
-          onChange={(e) => setColor(e.target.value)}
-        />
-      </label>
-      <ul style={{ color }}>
-        {list.map((item) => (
-          <ListItem
-            key={item.id}
-            item={item}
-            handleRemoveItem={handleRemoveItem}
-          />
-        ))}
-      </ul>
+      {list.length ? (
+        <>
+          <button onClick={handleRemoveLastItem}>Remove last item</button>
+          <br></br><br></br>
+          <input type="color" defaultValue={color} onChange={event => setColor(event.target.value)} />
+          <br></br>
+          <ul>
+            {list.map((item) => (
+              <li key={item.id}>{item.type}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      <hr></hr>
+
+      <UniqueList list={list} />
     </>
-  ) : null;
+  );
 }

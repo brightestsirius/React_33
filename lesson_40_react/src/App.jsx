@@ -1,10 +1,10 @@
 import React from "react";
-import Todos from "./components/Todos/Todos";
+import List from "./components/List/List";
 
 export default function App() {
   return (
-    <>
-      <Todos />
-    </>
+    <div>
+      <List />
+    </div>
   );
 }

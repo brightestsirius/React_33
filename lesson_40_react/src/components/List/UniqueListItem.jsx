@@ -1,7 +1,7 @@
 import React from "react";
 
-export default function ListItem({ item, handleRemoveItem }) {
-//   console.log(`🔄 ListItem rerender`);
+export default function UniqueListItem({ item, handleRemoveItem }) {
+  console.log(`🔄 UniqueListItem render`);
 
   return (
     <li>
