@@ -19,24 +19,4 @@ export const animals = [
     type: "Sun bear",
     id: "5",
   },
-  {
-    type: "Brown bear",
-    id: "6",
-  },
-  {
-    type: "American black bear",
-    id: "7",
-  },
-  {
-    type: "Sun bear",
-    id: "8",
-  },
-  {
-    type: "Asian black bear",
-    id: "9",
-  },
-  {
-    type: "Giant panda",
-    id: "10",
-  },
 ];

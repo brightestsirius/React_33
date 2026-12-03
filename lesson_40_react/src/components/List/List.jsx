@@ -5,6 +5,8 @@ export default function List({ list: listProps = [] }) {
   const [list, setList] = useState(listProps);
   const [color, setColor] = useState(`#000`);
 
+  console.log(`🔄 List rerender`);
+
   useEffect(() => {
     console.log(`🟢 List mounted`);
 
@@ -14,16 +16,22 @@ export default function List({ list: listProps = [] }) {
   }, []);
 
   useEffect(() => {
-    console.log(`🟡 List list updated`, list);
+    console.log(`🟡 List updated list`, list);
+
+    return () => {
+        console.log(`🟡🔴 Prev list`, list);
+    }
   }, [list]);
 
   useEffect(() => {
-    console.log(`🟡 List color updated`, color);
+    console.log(`🟡 List updated color`, color);
+
+    return () => {
+        console.log(`🟡🔴 Prev color`, color);
+    }
   }, [color]);
 
-  console.log(`🔄 List rerender`, list);
-
-  const handleRemove = (id) => {
+  const handleRemoveItem = (id) => {
     setList((prevState) =>
       prevState.filter((item) => {
         return item.id !== id;
@@ -38,13 +46,16 @@ export default function List({ list: listProps = [] }) {
         <input
           type="color"
           defaultValue={color}
-          onChange={(event) => setColor(event.target.value)}
+          onChange={(e) => setColor(e.target.value)}
         />
       </label>
-
-      <ul>
+      <ul style={{ color }}>
         {list.map((item) => (
-          <ListItem key={item.id} item={item} handleRemove={handleRemove} />
+          <ListItem
+            key={item.id}
+            item={item}
+            handleRemoveItem={handleRemoveItem}
+          />
         ))}
       </ul>
     </>

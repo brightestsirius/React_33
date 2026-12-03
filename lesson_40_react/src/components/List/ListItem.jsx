@@ -1,9 +1,12 @@
 import React from "react";
 
-export default function ListItem({ item, handleRemove }) {
+export default function ListItem({ item, handleRemoveItem }) {
+//   console.log(`🔄 ListItem rerender`);
+
   return (
     <li>
-      {item.type} <button onClick={() => handleRemove(item.id)}>Remove</button>
+      {item.type}{" "}
+      <button onClick={() => handleRemoveItem(item.id)}>Remove</button>
     </li>
   );
 }
