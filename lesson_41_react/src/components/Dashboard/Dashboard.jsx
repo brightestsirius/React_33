@@ -1,78 +1,125 @@
 import { useState, useEffect } from "react";
-import { todos } from "../../mocked/todos";
-
-const TODOS_FILTES_All = `TODOS_FILTES_All`;
-const TODOS_FILTES_COMPLETED = `TODOS_FILTES_COMPLETED`;
-const TODOS_FILTES_NON_COMPLETED = `TODOS_FILTES_NON_COMPLETED`;
 
 export default function Dashboard() {
-  const [list, setList] = useState(todos);
+  const [list, setList] = useState([]);
   const [sortedList, setSortedList] = useState([]);
 
-  const [filter, setFilter] = useState(TODOS_FILTES_All);
-  const [filteredList, setFilteredList] = useState([]);
+  const [isPending, setIsPending] = useState(false);
+  const [isError, setIsError] = useState();
 
-  const [color, setColor] = useState(`#000`);
+  const [showDashboard, setShowDashboard] = useState(true);
 
-  // console.log(`🔄 Dashboard rerender`);
+  let [color, setColor] = useState(`#000`);
+
+  const fetchTodos = async () => {
+    try {
+      setIsPending(true);
+      const request = await fetch(
+        `https://6af1f8e942c6561ced38dcd0.mockapi.io/todos`,
+      );
+      if (!request.ok) throw new Error(request.statusText);
+
+      const response = await request.json();
+      setList(response);
+    } catch (error) {
+      setIsError(String(error));
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  const fetchPutTodos = async (id, payload) => {
+    try {
+      const request = await fetch(
+        `https://6af1f8e942c6561ced38dcd0.mockapi.io/todos/${id}`,
+        {
+          method: `PUT`,
+          body: JSON.stringify(payload),
+          headers: {
+            "Content-type": "application/json",
+          },
+        },
+      );
+      if (!request.ok) throw new Error(request.statusText);
+
+      const response = await request.json();
+      return response;
+    } catch (error) {
+      setIsError(String(error));
+    }
+  };
+
+  const fetchDeleteTodo = async id => {
+    try{
+      const request = await fetch(`https://6af1f8e942c6561ced38dcd0.mockapi.io/todos/${id}`);
+      if(!request.ok) throw new Error(request.statusText);
+
+      const response = await request.json();
+      return response;
+    } catch(error){
+      console.log(error);
+    }
+  }
 
   useEffect(() => {
     console.log(`🟢 Dashboard mounted`);
+    fetchTodos();
   }, []);
 
+  useEffect(()=>{
+    console.log(`🟢 Open WebSocket`);
+
+    return () => {
+        console.log(`🔴 Dashboard unmounted`);
+        console.log(`🔴 Close WebSocket`);
+    }
+  }, [])
+
   useEffect(() => {
-    console.log(`🟡 list`, list);
+    console.log(`🟡 list modified`, list);
     setSortedList([...list].sort((a, b) => a.completed - b.completed));
   }, [list]);
 
   useEffect(() => {
-    switch (filter) {
-      case TODOS_FILTES_COMPLETED:
-        setFilteredList(sortedList.filter((item) => item.completed));
-        break;
-      case TODOS_FILTES_NON_COMPLETED:
-        setFilteredList(sortedList.filter((item) => !item.completed));
-        break;
-      default:
-        setFilteredList(sortedList);
-    }
-  }, [sortedList, filter]);
+    console.log(`🟡 color modified`, color);
+  }, [color]);
 
-  const handleItemCompleted = (el) => {
-    setList((prevState) =>
-      prevState.map((item) => {
-        if (item.id === el.id) return { ...item, completed: !item.completed };
-        return item;
-      }),
-    );
+  const handleItemCompleted = async (item) => {
+    try {
+      await fetchPutTodos(item.id, { ...item, completed: !item.completed });
+      fetchTodos();
+    } catch (error) {
+      console.log(error);
+    }
   };
 
-  return (
-    <>
+  const handleItemRemove = async (id) => {
+    try{
+      await fetchDeleteTodo(id);
+      fetchTodos();
+    } catch(error){
+      console.log(error);
+    }
+  }
+
+  return showDashboard ? (
+    <div style={{border: `2px dashed black`, padding: `10px`}}>
+      <button onClick={() => setShowDashboard(false)}>Close Dashboard</button>
+      <hr></hr>
       <label>
-        Completed color:{" "}
+        Color:{" "}
         <input
           type="color"
           defaultValue={color}
-          onChange={(e) => setColor(e.target.value)}
+          onChange={(event) => setColor(event.target.value)}
         />
       </label>
       <hr></hr>
-      <label>
-        Filter:{" "}
-        <select
-          defaultValue={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          <option value={TODOS_FILTES_All}>All</option>
-          <option value={TODOS_FILTES_COMPLETED}>Completed</option>
-          <option value={TODOS_FILTES_NON_COMPLETED}>Non completed</option>
-        </select>
-      </label>
-      <hr></hr>
-      {filteredList.length ? (
+      {isPending && <p>List is loading....</p>}
+      {isError && <p>Error: {isError}</p>}
+      {sortedList.length ? (
         <ul>
-          {filteredList.map((item) => (
+          {sortedList.map((item) => (
             <li key={item.id} style={{ color: item.completed && color }}>
               {item.title}{" "}
               <input
@@ -80,10 +127,11 @@ export default function Dashboard() {
                 defaultChecked={item.completed}
                 onChange={() => handleItemCompleted(item)}
               />
+              <button onClick={() => handleItemRemove(item.id)}>Delete</button>
             </li>
           ))}
         </ul>
       ) : null}
-    </>
-  );
+    </div>
+  ) : null;
 }
