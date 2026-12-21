@@ -1,0 +1,4 @@
+.menu__item--active {
+  color: red;
+  font-weight: bold;
+}
